@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Login System{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-card">
+        <h2>User Profile</h2>
+
+        <div class="profile-info">
+            <div class="info-group">
+                <label>Username</label>
+                <div class="info-value">{{ user.username }}</div>
+            </div>
+
+            <div class="info-group">
+                <label>Email</label>
+                <div class="info-value">{{ user.email }}</div>
+            </div>
+
+            <div class="info-group">
+                <label>Account Created</label>
+                <div class="info-value">{{ user.created_at.strftime('%B %d, %Y at %H:%M:%S') }}</div>
+            </div>
+
+            <div class="info-group">
+                <label>Last Login</label>
+                <div class="info-value">
+                    {% if user.last_login %}
+                    {{ user.last_login.strftime('%B %d, %Y at %H:%M:%S') }}
+                    {% else %}
+                    Never
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="info-group">
+                <label>Password Security</label>
+                <div class="info-value">
+                    <span class="security-badge">🔒 PBKDF2-SHA256 Hashed</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+            <a href="{{ url_for('logout') }}" class="btn btn-warning">Logout</a>
+        </div>
+    </div>
+
+    <div class="security-info">
+        <h3>🔐 Security Information</h3>
+        <p>
+            Your password is protected using industry-standard PBKDF2 hashing with SHA-256.
+            This means:
+        </p>
+        <ul>
+            <li>Your actual password is never stored in the database</li>
+            <li>Only a cryptographic hash of your password is stored</li>
+            <li>Even administrators cannot see your password</li>
+            <li>Password verification uses secure comparison functions</li>
+            <li>Your account is protected from common attacks</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
